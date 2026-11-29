@@ -169,8 +169,8 @@
     let scene, camera, renderer, cube;
 
     const canvas = document.getElementById("c");
-    const width = canvas.clientWidth = 200;
-    const height = canvas.clientHeight = 200;
+    const width = 200;
+    const height = 200;
 
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
@@ -188,7 +188,7 @@
     scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 
     new TextureLoader().load(
-      "https://raw.githubusercontent.com/indexmod/thenewweb/main/scale.png",
+      "./scale.png",
       function (texture) {
         texture.mapping = THREE.EquirectangularReflectionMapping;
         texture.colorSpace = THREE.SRGBColorSpace;
