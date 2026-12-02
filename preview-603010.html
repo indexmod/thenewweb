@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The New Web — Andr o Dei</title>
+  <meta name="description" content="Веб-работы Андр-о-Дея." />
+  <meta property="og:title" content="The New Web — Andr o Dei" />
+  <meta property="og:description" content="Веб-работы Андр-о-Дея." />
+  <meta property="og:image" content="https://indexmod.github.io/thenewweb/cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='white'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <style>
+
+    :root {
+      color-scheme: dark;
+      font: 100%/1.5 Helvetica, Arial, sans-serif;
+      color: #fff;
+      background: #000;
+      --line: #444;
+      --muted: #bbb;
+      --gutter: clamp(1rem, 5vw, 5rem);
+    }
+
+    * { box-sizing: border-box; }
+    body { width: min(100% - 2 * var(--gutter), 92rem); margin: 0 auto; overflow-wrap: anywhere; }
+    header { padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem); }
+    h1 { margin: 0; font-size: clamp(3rem, 12vw, 11rem); letter-spacing: -.075em; line-height: .87; }
+    .masthead, footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem 1rem; }
+    .masthead { margin-top: 1.5rem; }
+    .masthead p { margin: 0; }
+    .gallery { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 1fr) minmax(0, 3fr); }
+    .featured { grid-column: 1; }
+    .selected { grid-column: 3; }
+    .project-index { grid-column: 1 / -1; margin-top: clamp(2rem, 6vw, 5rem); }
+    .section-heading {
+      margin: 0; padding: .8rem 0; border-top: 1px solid #fff;
+      font-size: .875rem; font-weight: normal; color: var(--muted);
+    }
+
+    ol { list-style: none; padding: 0; margin: 0; }
+    .project { padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); }
+    .project-title { display: grid; grid-template-columns: var(--rank-width, 2.25rem) minmax(0, 1fr); align-items: baseline; gap: .25rem .75rem; }
+    h3 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 2.3rem); letter-spacing: -.04em; line-height: 1.05; }
+    .rank { font: 400 .875rem/1 ui-monospace, monospace; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .featured .project-title { --rank-width: clamp(2.25rem, 5vw, 4.5rem); }
+    .featured h3 { font-size: clamp(1.9rem, 5vw, 5rem); }
+    .featured .rank { color: #fff; font-size: clamp(1rem, 2.5vw, 2.25rem); }
+    .project p { max-width: 62ch; margin: .65rem 0; }
+    a, summary { color: inherit; text-underline-offset: .22em; }
+    a:hover, summary:hover { color: var(--muted); }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .links, footer { font-size: .9375rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+    .cover, iframe { display: block; width: 100%; margin-top: 1rem; border: 1px solid var(--line); background: #101010; }
+    .cover img { display: block; width: 100%; max-height: 32rem; object-fit: contain; }
+    .selected .cover img { max-height: 15rem; }
+    iframe { height: clamp(15rem, 38vw, 28rem); }
+    details { margin-top: .75rem; }
+    summary { width: fit-content; cursor: pointer; font-size: .9375rem; }
+    .project-index .project { padding: .95rem 0; }
+    .project-index h3 { font-size: clamp(1.15rem, 2vw, 1.65rem); }
+    .project-index .cover { max-width: 12rem; }
+    .project-index iframe { max-width: 52rem; }
+    .project-index p { font-size: .9375rem; }
+    footer { justify-content: flex-start; margin-top: 2.5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); }
+
+    button, select, input {
+      font: inherit; color: inherit; background: #101010; border: 1px solid #777;
+      border-radius: 0; padding: .55rem .75rem;
+    }
+    button { cursor: pointer; }
+    button:hover { background: #242424; }
+    dialog { width: min(32rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); color: #fff; background: #080808; border: 1px solid #777; padding: clamp(1rem, 4vw, 2rem); }
+    dialog::backdrop { background: #000b; }
+    dialog h2 { margin: 0 0 1rem; }
+    dialog label { display: grid; gap: .35rem; margin-bottom: .9rem; }
+    dialog select, dialog input { width: 100%; min-width: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    #order-status { min-height: 1.5em; margin: .75rem 0 0; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (max-width: 50rem) {
+      .gallery { display: block; }
+      .gallery section + section { margin-top: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 lang="en">The New Web</h1>
+    <div class="masthead">
+      <p>Веб-работы Андр-о-Дея.</p>
+      <button id="order-open" type="button" aria-haspopup="dialog">Порядок проектов</button>
+    </div>
+  </header>
+
+  <main class="gallery" aria-label="Работы">
+    <section class="featured" aria-labelledby="featured-heading">
+      <h2 class="section-heading" id="featured-heading">Главные работы</h2>
+      <ol role="list" start="1">
+        <li class="project" data-project="androdei">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">01</span><h3>Андр-о-Дей</h3></div>
+            <p>Работы Андр-о-Дея: скульптура, живопись и мультимедийные объекты.</p>
+            <div class="links"><a href="https://androdei.indexmod.press/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Андр-о-Дей»</span></a>
+              <a href="https://github.com/indexmod/androdei">GitHub<span class="sr-only"> — Андр-о-Дей</span></a></div>
+            <a class="cover" href="https://androdei.indexmod.press/" target="_blank" rel="noopener" aria-label="Открыть работу «Андр-о-Дей»"><img src="https://androdei.indexmod.press/images/works-cover.webp" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Андр-о-Дей»</span></summary>
+              <iframe title="Андр-о-Дей" data-src="https://androdei.indexmod.press/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="playlist">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">02</span><h3>Радио Огонёк</h3></div>
+            <p>Социальное радио с общей сеткой на сутки. Слушатели занимают часы и собирают эфир из ссылок на музыку, фильмы и передачи.</p>
+            <div class="links"><a href="https://indexmod.github.io/playlist/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Радио Огонёк»</span></a>
+              <a href="https://github.com/indexmod/playlist">GitHub<span class="sr-only"> — Радио Огонёк</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Радио Огонёк»</span></summary>
+              <iframe title="Радио Огонёк" data-src="https://indexmod.github.io/playlist/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="indexmod">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">03</span><h3>Indexmod Fashion and Art</h3></div>
+            <p>Независимая энциклопедия моды и искусства с материалами о людях, брендах, институциях и выставках.</p>
+            <div class="links"><a href="https://indexmod.press/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Indexmod Fashion and Art»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Indexmod Fashion and Art»</span></summary>
+              <iframe title="Indexmod Fashion and Art" data-src="https://indexmod.press/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="inxmd">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">04</span><h3>INXMD / Lookbook</h3></div>
+            <p>Тридцать монохромных портретов в интерактивном лукбуке. Кадры можно переставлять и перемешивать.</p>
+            <div class="links"><a href="https://indexmod.github.io/inxmd/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «INXMD / Lookbook»</span></a>
+              <a href="https://github.com/indexmod/inxmd">GitHub<span class="sr-only"> — INXMD / Lookbook</span></a></div>
+            <a class="cover" href="https://indexmod.github.io/inxmd/" target="_blank" rel="noopener" aria-label="Открыть работу «INXMD / Lookbook»"><img src="https://indexmod.github.io/inxmd/assets/og-preview.png" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «INXMD / Lookbook»</span></summary>
+              <iframe title="INXMD / Lookbook" data-src="https://indexmod.github.io/inxmd/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="1xface">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">05</span><h3>1xFACE</h3></div>
+            <p>Трёхмерная студия формы. Можно вращать диск, менять его размеры и двигать три отверстия.</p>
+            <div class="links"><a href="https://indexmod.github.io/1xFACE/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «1xFACE»</span></a>
+              <a href="https://github.com/indexmod/1xFACE">GitHub<span class="sr-only"> — 1xFACE</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «1xFACE»</span></summary>
+              <iframe title="1xFACE" data-src="https://indexmod.github.io/1xFACE/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="selected" aria-labelledby="selected-heading">
+      <h2 class="section-heading" id="selected-heading">Избранное</h2>
+      <ol role="list" start="6">
+        <li class="project" data-project="chorus">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">06</span><h3>Хор</h3></div>
+            <p>Коллекция скульптур, живописи, принтов и мультимедиа о лице, эмодзи, иероглифе и маске.</p>
+            <div class="links"><a href="https://indexmod.github.io/chorus/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Хор»</span></a>
+              <a href="https://github.com/indexmod/chorus">GitHub<span class="sr-only"> — Хор</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Хор»</span></summary>
+              <iframe title="Хор" data-src="https://indexmod.github.io/chorus/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="map">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">07</span><h3>Карта Indexmod</h3></div>
+            <p>Веб-карта для добавления и просмотра ссылок в виде точек.</p>
+            <div class="links"><a href="https://map.indexmod.press/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Карта Indexmod»</span></a>
+              <a href="https://github.com/indexmod/map">GitHub<span class="sr-only"> — Карта Indexmod</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Карта Indexmod»</span></summary>
+              <iframe title="Карта Indexmod" data-src="https://map.indexmod.press/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="moscow">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">08</span><h3>Moscow</h3></div>
+            <p>Карта московских арт-кластеров, музеев и культурных площадок.</p>
+            <div class="links"><a href="https://moscow.indexmod.press/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Moscow»</span></a>
+              <a href="https://github.com/indexmod/moscow">GitHub<span class="sr-only"> — Moscow</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Moscow»</span></summary>
+              <iframe title="Moscow" data-src="https://moscow.indexmod.press/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="machine">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">09</span><h3>Machine</h3></div>
+            <p>Генеративная работа, в которой рельефная панель проступает штрихами плоттера.</p>
+            <div class="links"><a href="https://indexmod.github.io/machine/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Machine»</span></a>
+              <a href="https://github.com/indexmod/machine">GitHub<span class="sr-only"> — Machine</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Machine»</span></summary>
+              <iframe title="Machine" data-src="https://indexmod.github.io/machine/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="live">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">10</span><h3>LIVE</h3></div>
+            <p>Циклический аудиовизуальный поток в браузере.</p>
+            <div class="links"><a href="https://indexmod.github.io/live/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «LIVE»</span></a>
+              <a href="https://github.com/indexmod/live">GitHub<span class="sr-only"> — LIVE</span></a></div>
+            <a class="cover" href="https://indexmod.github.io/live/" target="_blank" rel="noopener" aria-label="Открыть работу «LIVE»"><img src="https://indexmod.github.io/live/preview.png" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «LIVE»</span></summary>
+              <iframe title="LIVE" data-src="https://indexmod.github.io/live/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="2xface">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">11</span><h3>2xFACE</h3></div>
+            <p>Интерактивный эксперимент с формой лица.</p>
+            <div class="links"><a href="https://indexmod.github.io/2xFACE/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «2xFACE»</span></a>
+              <a href="https://github.com/indexmod/2xFACE">GitHub<span class="sr-only"> — 2xFACE</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «2xFACE»</span></summary>
+              <iframe title="2xFACE" data-src="https://indexmod.github.io/2xFACE/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="sky">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">12</span><h3>Sky</h3></div>
+            <p>Интерактивное небо в белой рамке. Нажатие переключает дневную сцену на закат.</p>
+            <div class="links"><a href="https://indexmod.github.io/sky/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Sky»</span></a>
+              <a href="https://github.com/indexmod/sky">GitHub<span class="sr-only"> — Sky</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Sky»</span></summary>
+              <iframe title="Sky" data-src="https://indexmod.github.io/sky/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="dot">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">13</span><h3>Dot</h3></div>
+            <p>Общий список мест. Точки можно добавлять по названию и координатам.</p>
+            <div class="links"><a href="https://indexmod.github.io/dot/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Dot»</span></a>
+              <a href="https://github.com/indexmod/dot">GitHub<span class="sr-only"> — Dot</span></a></div>
+            <a class="cover" href="https://indexmod.github.io/dot/" target="_blank" rel="noopener" aria-label="Открыть работу «Dot»"><img src="https://indexmod.github.io/dot/assets/dot-share-banner.png" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Dot»</span></summary>
+              <iframe title="Dot" data-src="https://indexmod.github.io/dot/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="ogonek">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">14</span><h3>Огонёк</h3></div>
+            <p>Зелёная страница с общим текстовым полем.</p>
+            <div class="links"><a href="https://indexmod.github.io/ogonek/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Огонёк»</span></a>
+              <a href="https://github.com/indexmod/ogonek">GitHub<span class="sr-only"> — Огонёк</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Огонёк»</span></summary>
+              <iframe title="Огонёк" data-src="https://indexmod.github.io/ogonek/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="endless">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">15</span><h3>Endless</h3></div>
+            <p>Минималистичная система публикации и модерации живой ленты записей.</p>
+            <div class="links"><a href="https://indexmod.github.io/endless/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Endless»</span></a>
+              <a href="https://github.com/indexmod/endless">GitHub<span class="sr-only"> — Endless</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Endless»</span></summary>
+              <iframe title="Endless" data-src="https://indexmod.github.io/endless/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="click">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">16</span><h3>CLICK</h3></div>
+            <p>Однокнопочный аудиоплеер. Нажатие включает или останавливает поток.</p>
+            <div class="links"><a href="https://indexmod.github.io/click/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «CLICK»</span></a>
+              <a href="https://github.com/indexmod/click">GitHub<span class="sr-only"> — CLICK</span></a>
+              <a href="click.html">Версия в галерее</a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «CLICK»</span></summary>
+              <iframe title="CLICK" data-src="https://indexmod.github.io/click/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="mirror">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">17</span><h3>MIRROR</h3></div>
+            <p>Зеркальный куб, который отражает панораму и вращается в браузере.</p>
+            <div class="links"><a href="M%20I%20R%20R%20O%20R.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «MIRROR»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «MIRROR»</span></summary>
+              <iframe title="MIRROR" data-src="M%20I%20R%20R%20O%20R.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="scale">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">18</span><h3>SCALE</h3></div>
+            <p>Фотографическая шкала с цветовыми мишенями, полосами и зеркальным кубом.</p>
+            <div class="links"><a href="S%20C%20A%20L%20E.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «SCALE»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «SCALE»</span></summary>
+              <iframe title="SCALE" data-src="S%20C%20A%20L%20E.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="hyperstimulus">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">19</span><h3>Индекс гиперстимула</h3></div>
+            <p>Параметрическое исследование минимальной конфигурации человеческого лица.</p>
+            <div class="links"><a href="gypertriger.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Индекс гиперстимула»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Индекс гиперстимула»</span></summary>
+              <iframe title="Индекс гиперстимула" data-src="gypertriger.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="project-index" aria-labelledby="project-index-heading">
+      <h2 class="section-heading" id="project-index-heading">Индекс</h2>
+      <ol role="list" start="20">
+        <li class="project" data-project="chorus-study">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">20</span><h3>Хор · этюд</h3></div>
+            <p>Композиция из повторяющихся элементов лица в сетке 8 × 4.</p>
+            <div class="links"><a href="chorus.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Хор · этюд»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Хор · этюд»</span></summary>
+              <iframe title="Хор · этюд" data-src="chorus.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="rgb-waves">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">21</span><h3>RGB · волны</h3></div>
+            <p>Вертикальные волны и пиксельный строб.</p>
+            <div class="links"><a href="Rgb-1.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «RGB · волны»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «RGB · волны»</span></summary>
+              <iframe title="RGB · волны" data-src="Rgb-1.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="rgb-grid">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">22</span><h3>RGB · шахматка</h3></div>
+            <p>Пиксельная анимация, в которой красный, зелёный и синий по очереди становятся ярче.</p>
+            <div class="links"><a href="Rgb.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «RGB · шахматка»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «RGB · шахматка»</span></summary>
+              <iframe title="RGB · шахматка" data-src="Rgb.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="eno">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">23</span><h3>ENO</h3></div>
+            <p>Генеративный этюд на основе топографических линий.</p>
+            <div class="links"><a href="eno.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «ENO»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «ENO»</span></summary>
+              <iframe title="ENO" data-src="eno.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="hrzn">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">24</span><h3>HRZN</h3></div>
+            <p>Морской горизонт со сканирующими линиями и синтезированным шумом прибоя.</p>
+            <div class="links"><a href="hrzn.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «HRZN»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «HRZN»</span></summary>
+              <iframe title="HRZN" data-src="hrzn.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="bells">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">25</span><h3>Bells</h3></div>
+            <p>Движущиеся круги звенят на столкновениях, как музыкальная шкатулка.</p>
+            <div class="links"><a href="bells.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Bells»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Bells»</span></summary>
+              <iframe title="Bells" data-src="bells.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="auto-mask">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">26</span><h3>Auto Mask</h3></div>
+            <p>SVG-генератор заполняет экран рядами масок.</p>
+            <div class="links"><a href="auto-mask-by-andr-o-dei.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Auto Mask»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Auto Mask»</span></summary>
+              <iframe title="Auto Mask" data-src="auto-mask-by-andr-o-dei.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="cube">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">27</span><h3>Cube</h3></div>
+            <p>Зеркальный куб со случайной фотографией в отражении.</p>
+            <div class="links"><a href="cube-by-andr-o-dei.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Cube»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Cube»</span></summary>
+              <iframe title="Cube" data-src="cube-by-andr-o-dei.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="360">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">28</span><h3>360</h3></div>
+            <p>Панорама моря и парусов, которую можно поворачивать мышью или пальцем.</p>
+            <div class="links"><a href="3%206%200.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «360»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «360»</span></summary>
+              <iframe title="360" data-src="3%206%200.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="pannels">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">29</span><h3>PANNELS</h3></div>
+            <p>Симметричные светящиеся панели меняют масштаб в трёхмерной сцене.</p>
+            <div class="links"><a href="P%20A%20N%20N%20E%20L%20S.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «PANNELS»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «PANNELS»</span></summary>
+              <iframe title="PANNELS" data-src="P%20A%20N%20N%20E%20L%20S.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="sphere">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">30</span><h3>SPHERE</h3></div>
+            <p>Минимальный круг и ползунок для управления им.</p>
+            <div class="links"><a href="S%20P%20H%20E%20R%20E.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «SPHERE»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «SPHERE»</span></summary>
+              <iframe title="SPHERE" data-src="S%20P%20H%20E%20R%20E.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="horizon">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">31</span><h3>HORIZON</h3></div>
+            <p>Градиент послезакатного неба.</p>
+            <div class="links"><a href="H%20O%20R%20I%20Z%20O%20N.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «HORIZON»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «HORIZON»</span></summary>
+              <iframe title="HORIZON" data-src="H%20O%20R%20I%20Z%20O%20N.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="fluid">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">32</span><h3>FLUID</h3></div>
+            <p>Каждую секунду цветные полосы сменяются сеткой из тех же цветов.</p>
+            <div class="links"><a href="F%20L%20U%20I%20D.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «FLUID»</span></a>
+              <a href="https://github.com/indexmod/fluid">GitHub<span class="sr-only"> — FLUID</span></a>
+              <a href="https://indexmod.github.io/fluid/">Версия на Pages</a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «FLUID»</span></summary>
+              <iframe title="FLUID" data-src="F%20L%20U%20I%20D.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="sea">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">33</span><h3>SEA</h3></div>
+            <p>CSS-этюд моря и облака.</p>
+            <div class="links"><a href="S%20E%20A.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «SEA»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «SEA»</span></summary>
+              <iframe title="SEA" data-src="S%20E%20A.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="ufo">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">34</span><h3>UFO</h3></div>
+            <p>Визуальный этюд с фотографией костяной проколки.</p>
+            <div class="links"><a href="U%20F%20O.html" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «UFO»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «UFO»</span></summary>
+              <iframe title="UFO" data-src="U%20F%20O.html" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="wave">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">35</span><h3>WAVE</h3></div>
+            <p>Анимированные топографические линии.</p>
+            <div class="links"><a href="https://indexmod.github.io/wave/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «WAVE»</span></a>
+              <a href="https://github.com/indexmod/wave">GitHub<span class="sr-only"> — WAVE</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «WAVE»</span></summary>
+              <iframe title="WAVE" data-src="https://indexmod.github.io/wave/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="line">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">36</span><h3>LINE</h3></div>
+            <p>Звуковой эксперимент. Линия показывает форму волны.</p>
+            <div class="links"><a href="https://indexmod.github.io/sound/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «LINE»</span></a>
+              <a href="https://github.com/indexmod/sound">GitHub<span class="sr-only"> — LINE</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «LINE»</span></summary>
+              <iframe title="LINE" data-src="https://indexmod.github.io/sound/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="kawaii-face">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">37</span><h3>Kawaii Face</h3></div>
+            <p>Интерактивное лицо реагирует на касание или пробел.</p>
+            <div class="links"><a href="https://indexmod.github.io/face/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Kawaii Face»</span></a>
+              <a href="https://github.com/indexmod/face">GitHub<span class="sr-only"> — Kawaii Face</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Kawaii Face»</span></summary>
+              <iframe title="Kawaii Face" data-src="https://indexmod.github.io/face/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="player">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">38</span><h3>Плеер</h3></div>
+            <p>Музыкальный плеер Андр-о-Дея.</p>
+            <div class="links"><a href="https://indexmod.github.io/player/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Плеер»</span></a>
+              <a href="https://github.com/indexmod/player">GitHub<span class="sr-only"> — Плеер</span></a></div>
+            <a class="cover" href="https://indexmod.github.io/player/" target="_blank" rel="noopener" aria-label="Открыть работу «Плеер»"><img src="https://indexmod.github.io/player/ball.png" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Плеер»</span></summary>
+              <iframe title="Плеер" data-src="https://indexmod.github.io/player/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="radio">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">39</span><h3>Эфир Indexmod</h3></div>
+            <p>Веб-интерфейс личной онлайн-радиостанции Indexmod.</p>
+            <div class="links"><a href="https://indexmod.github.io/radio/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Эфир Indexmod»</span></a>
+              <a href="https://github.com/indexmod/radio">GitHub<span class="sr-only"> — Эфир Indexmod</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Эфир Indexmod»</span></summary>
+              <iframe title="Эфир Indexmod" data-src="https://indexmod.github.io/radio/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="radio-prototype">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">40</span><h3>Indexmod Radio · прототип</h3></div>
+            <p>Ранний статический прототип радио с суточным плейлистом.</p>
+            <div class="links"><a href="https://indexmod.github.io/indexmod-radio/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Indexmod Radio · прототип»</span></a>
+              <a href="https://github.com/indexmod/indexmod-radio">GitHub<span class="sr-only"> — Indexmod Radio · прототип</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Indexmod Radio · прототип»</span></summary>
+              <iframe title="Indexmod Radio · прототип" data-src="https://indexmod.github.io/indexmod-radio/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="saturn">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">41</span><h3>Сатурн-радио</h3></div>
+            <p>Независимое некоммерческое интернет-радио об астрономии.</p>
+            <div class="links"><a href="https://indexmod.github.io/saturn/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Сатурн-радио»</span></a>
+              <a href="https://github.com/indexmod/saturn">GitHub<span class="sr-only"> — Сатурн-радио</span></a></div>
+            <a class="cover" href="https://indexmod.github.io/saturn/" target="_blank" rel="noopener" aria-label="Открыть работу «Сатурн-радио»"><img src="https://indexmod.github.io/saturn/birukov.png" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Сатурн-радио»</span></summary>
+              <iframe title="Сатурн-радио" data-src="https://indexmod.github.io/saturn/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="shalfey">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">42</span><h3>Радио Шалфей</h3></div>
+            <p>Независимое интернет-радио Марианны Абовян. Веб-разработка Indexmod Encyclopedia.</p>
+            <div class="links"><a href="https://indexmod.github.io/shalfey/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Радио Шалфей»</span></a>
+              <a href="https://github.com/indexmod/shalfey">GitHub<span class="sr-only"> — Радио Шалфей</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Радио Шалфей»</span></summary>
+              <iframe title="Радио Шалфей" data-src="https://indexmod.github.io/shalfey/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="eta">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">43</span><h3>Товарищество «Эта»</h3></div>
+            <p>Мультимедийное товарищество, основанное в 2017 году. Версия сайта 2020 года.</p>
+            <div class="links"><a href="https://indexmod.github.io/eta.ga/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Товарищество «Эта»»</span></a>
+              <a href="https://github.com/indexmod/eta.ga">GitHub<span class="sr-only"> — Товарищество «Эта»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Товарищество «Эта»»</span></summary>
+              <iframe title="Товарищество «Эта»" data-src="https://indexmod.github.io/eta.ga/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="alexander-satel">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">44</span><h3>Александр Сатель</h3></div>
+            <p>Веб-эскиз сайта художника Александра Сателя с галереей работ.</p>
+            <div class="links"><a href="https://indexmod.github.io/alexandersatel/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Александр Сатель»</span></a>
+              <a href="https://github.com/indexmod/alexandersatel">GitHub<span class="sr-only"> — Александр Сатель</span></a></div>
+            <a class="cover" href="https://indexmod.github.io/alexandersatel/" target="_blank" rel="noopener" aria-label="Открыть работу «Александр Сатель»"><img src="https://indexmod.github.io/alexandersatel/hannover.jpg" alt="" loading="lazy" decoding="async" /></a>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Александр Сатель»</span></summary>
+              <iframe title="Александр Сатель" data-src="https://indexmod.github.io/alexandersatel/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="opener">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">45</span><h3>Opener</h3></div>
+            <p>Входная страница энциклопедии Indexmod образца 2018 года.</p>
+            <div class="links"><a href="https://indexmod.github.io/opener/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Opener»</span></a>
+              <a href="https://github.com/indexmod/opener">GitHub<span class="sr-only"> — Opener</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Opener»</span></summary>
+              <iframe title="Opener" data-src="https://indexmod.github.io/opener/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="trubizh">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">46</span><h3>СТ «Трубіж»</h3></div>
+            <p>Сайт садового товарищества возле Заворичей с кадастровой картой и справочной информацией.</p>
+            <div class="links"><a href="https://indexmod.github.io/trubizh/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «СТ «Трубіж»»</span></a>
+              <a href="https://github.com/indexmod/trubizh">GitHub<span class="sr-only"> — СТ «Трубіж»</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «СТ «Трубіж»»</span></summary>
+              <iframe title="СТ «Трубіж»" data-src="https://indexmod.github.io/trubizh/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+        <li class="project" data-project="deinichenko">
+          <article>
+            <div class="project-title"><span class="rank" aria-hidden="true">47</span><h3>Андрей Дейниченко · портфолио</h3></div>
+            <p>Портфолио редакторских, издательских и мультимедийных работ.</p>
+            <div class="links"><a href="https://indexmod.github.io/deinichenko/" target="_blank" rel="noopener">Открыть работу<span class="sr-only"> «Андрей Дейниченко · портфолио»</span></a>
+              <a href="https://github.com/indexmod/deinichenko">GitHub<span class="sr-only"> — Андрей Дейниченко · портфолио</span></a></div>
+            <details class="preview">
+              <summary>Интерактивное превью<span class="sr-only"> «Андрей Дейниченко · портфолио»</span></summary>
+              <iframe title="Андрей Дейниченко · портфолио" data-src="https://indexmod.github.io/deinichenko/" allow="fullscreen"></iframe>
+            </details>
+          </article>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog id="order-editor" aria-labelledby="order-heading">
+    <h2 id="order-heading">Порядок проектов</h2>
+    <form id="order-form">
+      <label>Проект <select id="order-project"></select></label>
+      <label>Место в списке <input id="order-position" type="number" min="1" step="1" required></label>
+      <div class="actions">
+        <button type="submit">Переместить</button>
+        <button id="order-reset" type="button">Сбросить</button>
+        <button id="order-copy" type="button">Скопировать ссылку</button>
+        <button id="order-close" type="button">Закрыть</button>
+      </div>
+      <p id="order-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <footer>
+    <a href="https://github.com/indexmod/thenewweb">GitHub</a>
+    <a href="https://github.com/indexmod/thenewweb/tree/main/arch">Архив</a>
+    <a href="https://buymeacoffee.com/indexmod">Coffee</a>
+  </footer>
+
+  <script>
+
+    const lists = [...document.querySelectorAll('.gallery ol')];
+    const projects = new Map([...document.querySelectorAll('[data-project]')].map(card => [card.dataset.project, card]));
+    const defaultOrder = [...projects.keys()];
+    const featuredCount = Math.max(1, Math.round(projects.size * .1));
+    const selectedCount = Math.round(projects.size * .3);
+    const storageKey = 'thenewweb.project-order.v1';
+    const editor = document.querySelector('#order-editor');
+    const projectSelect = document.querySelector('#order-project');
+    const positionInput = document.querySelector('#order-position');
+    const status = document.querySelector('#order-status');
+    positionInput.max = projects.size;
+
+    function normalizeOrder(keys) {
+      return [...new Set([...(Array.isArray(keys) ? keys : []), ...defaultOrder])]
+        .filter(key => projects.has(key));
+    }
+
+    function readOrder() {
+      const shared = new URLSearchParams(location.search).get('order');
+      if (shared) return normalizeOrder(shared.split(','));
+      try {
+        return normalizeOrder(JSON.parse(localStorage.getItem(storageKey)));
+      } catch {
+        return [...defaultOrder];
+      }
+    }
+
+    let order = readOrder();
+
+    function updatePosition() {
+      positionInput.value = order.indexOf(projectSelect.value) + 1;
+    }
+
+    function renderOrder(key = order[0]) {
+      const groups = [[], [], []];
+      const options = [];
+      order.forEach((id, index) => {
+        const card = projects.get(id);
+        const rank = String(index + 1).padStart(2, '0');
+        card.querySelector('.rank').textContent = rank;
+        const group = index < featuredCount ? 0 : index < featuredCount + selectedCount ? 1 : 2;
+        groups[group].push(card);
+        options.push(new Option(rank + '  ' + card.querySelector('h3').textContent, id));
+      });
+
+      // Move only cards whose position changed so open previews keep their state whenever possible.
+      lists.forEach((list, i) => {
+        groups[i].forEach((card, index) => {
+          if (list.children[index] !== card) list.insertBefore(card, list.children[index] || null);
+        });
+      });
+      projectSelect.replaceChildren(...options);
+      projectSelect.value = key;
+      updatePosition();
+    }
+
+    function saveOrder() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(order));
+      } catch {
+        // The layout and the share link still work when local storage is unavailable.
+      }
+      const url = new URL(location.href);
+      url.searchParams.delete('order');
+      history.replaceState(null, '', url.href);
+    }
+
+    document.querySelector('#order-open').addEventListener('click', () => {
+      status.textContent = '';
+      editor.showModal();
+    });
+    document.querySelector('#order-close').addEventListener('click', () => editor.close());
+    projectSelect.addEventListener('change', updatePosition);
+
+    document.querySelector('#order-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const key = projectSelect.value;
+      const position = positionInput.valueAsNumber;
+      const index = order.indexOf(key);
+      if (index < 0 || !Number.isInteger(position) || position < 1 || position > order.length) return;
+      order.splice(index, 1);
+      order.splice(position - 1, 0, key);
+      renderOrder(key);
+      saveOrder();
+      status.textContent = 'Проект перемещён на место ' + position + '.';
+    });
+
+    document.querySelector('#order-reset').addEventListener('click', () => {
+      order = [...defaultOrder];
+      renderOrder(projectSelect.value);
+      saveOrder();
+      status.textContent = 'Исходный порядок восстановлен.';
+    });
+
+    document.querySelector('#order-copy').addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('order', order.join(','));
+      try {
+        await navigator.clipboard.writeText(url.href);
+        status.textContent = 'Ссылка с текущим порядком скопирована.';
+      } catch {
+        history.replaceState(null, '', url.href);
+        status.textContent = 'Ссылка с текущим порядком в адресной строке.';
+      }
+    });
+
+    renderOrder();
+    for (const preview of document.querySelectorAll('.preview')) {
+      const frame = preview.querySelector('iframe');
+      preview.addEventListener('toggle', () => {
+        if (preview.open && frame.dataset.src) {
+          frame.src = frame.dataset.src;
+          delete frame.dataset.src;
+        } else if (!preview.open && !frame.dataset.src) {
+          frame.dataset.src = frame.getAttribute('src');
+          frame.removeAttribute('src');
+        }
+      });
+    }
+
+    for (const image of document.querySelectorAll('.cover img')) {
+      const removeBrokenCover = () => image.closest('.cover').remove();
+      image.addEventListener('error', removeBrokenCover, { once: true });
+      if (image.complete && image.naturalWidth === 0) removeBrokenCover();
+    }
+  </script>
+</body>
+</html>
