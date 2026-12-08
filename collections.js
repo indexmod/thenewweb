@@ -12,12 +12,10 @@
     for (const [value, button] of buttons) button.setAttribute('aria-pressed', String(value === key));
     for (const card of cards) {
       card.hidden = key !== 'all' && card.dataset.year !== key && card.dataset.collection !== key;
-      if (card.hidden) {
-        for (const preview of card.querySelectorAll('details.preview[open]')) preview.open = false;
-      }
     }
     for (const section of sections) section.hidden = !section.querySelector('[data-year]:not([hidden])');
     gallery.classList.toggle('is-filtered', key !== 'all');
+    gallery.dispatchEvent(new Event('collectionchange'));
   }
 
   function add(group, key, label) {
